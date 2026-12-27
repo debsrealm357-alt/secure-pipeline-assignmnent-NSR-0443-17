@@ -1,10 +1,12 @@
-resource "aws_security_group" "insecure_test" {
-  name = "insecure-test"
+resource "aws_security_group" "secure" {
+  name        = "secure-security-group"
+  description = "Restricted security group"
 
-  ingress {
-    from_port   = 22
-    to_port     = 22
+  egress {
+    from_port   = 443
+    to_port     = 443
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = ["10.0.0.0/8"]
+    description = "Allow HTTPS to private network"
   }
 }
