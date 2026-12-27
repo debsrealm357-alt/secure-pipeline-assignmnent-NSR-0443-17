@@ -1,0 +1,24 @@
+# Security Policy
+
+vulnerability_policy:
+  hard_gate:
+    severity:
+      - CRITICAL
+    action: fail
+
+  soft_gate:
+    severity:
+      - MEDIUM
+      - LOW
+    action: warn
+    fail_pipeline: false
+
+  exceptions:
+    - vulnerability_id: CVE-2025-00000
+      reason: Temporary exception for an approved vulnerability.
+      action: ignore
+      expires: 2027-01-27
+
+# Pipeline enforcement:
+# Hard gate: fail on CRITICAL vulnerabilities.
+# Soft gate: warn on MEDIUM and LOW vulnerabilities.

@@ -1,0 +1,8 @@
+rules:
+  - id: javascript-eval-detected
+    languages:
+      - javascript
+      - typescript
+    message: Avoid using eval() with potentially untrusted input.
+    severity: ERROR
+    pattern: eval(...)
