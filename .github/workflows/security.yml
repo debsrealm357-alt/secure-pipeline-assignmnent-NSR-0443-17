@@ -31,11 +31,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Run Semgrep
         uses: returntocorp/semgrep-action@v1
         env:
           SEMGREP_RULES: p/security-audit
+        with:
+          config: p/security-audit
 
   trivy:
     name: Trivy SCA Scan
