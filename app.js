@@ -1,6 +1,10 @@
-// Intentional insecure test code for Semgrep
-function processInput(userInput) {
-    return eval(userInput);
-}
+const express = require('express');
+const app = express();
 
-console.log("Testing security scanning");
+app.get('/search', (req, res) => {
+  const query = req.query.q;
+  const result = eval(query);
+  res.send(String(result));
+});
+
+app.listen(3000);
