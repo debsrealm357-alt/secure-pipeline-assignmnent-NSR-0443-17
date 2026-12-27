@@ -18,3 +18,7 @@ vulnerability_policy:
       reason: Temporary exception for an approved vulnerability.
       action: ignore
       expires: 2027-01-27
+
+# Pipeline enforcement:
+# Hard gate: fail on CRITICAL vulnerabilities.
+# Soft gate: warn on MEDIUM and LOW vulnerabilities.
