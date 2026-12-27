@@ -10,3 +10,18 @@ resource "aws_security_group" "secure" {
     description = "Allow HTTPS to private network"
   }
 }
+
+resource "aws_instance" "example" {
+  ami                    = "ami-0c02fb55956c7d316"
+  instance_type          = "t3.micro"
+  vpc_security_group_ids = [aws_security_group.secure.id]
+
+  metadata_options {
+    http_endpoint = "enabled"
+    http_tokens   = "required"
+  }
+
+  root_block_device {
+    encrypted = true
+  }
+}
